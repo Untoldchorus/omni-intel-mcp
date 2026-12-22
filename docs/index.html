@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Untoldchorus Tools — B2B MCP Actors &amp; WooCommerce Plugins</title>
-<meta name="description" content="Zero-waste B2B MCP Actors on Apify (DNS/SPF/DMARC/TLS, SaaS pricing, lead enrichment, Shopify tracking) plus unlimited-SKU WooCommerce plugins with LAUNCH50 50% off." />
+<title>Untoldchorus Tools — Zero-Waste MCP Actors &amp; Unlimited WooCommerce Plugins</title>
+<meta name="description" content="Stop paying $79/mo for capped feeds and broken lead tools. Run 1-line remote MCP intelligence on Apify ($0 on dead sites) or own WooCommerce Pro plugins forever — 50% off first 10 buyers." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://untoldchorus.github.io/omni-intel-mcp/" />
+<meta property="og:title" content="Untoldchorus AI Agents, MCP &amp; Commerce Tools (50% Off Launch)" />
+<meta property="og:description" content="1-call B2B dossiers, DNS/SPF/DMARC/TLS audits &amp; SaaS pricing ($1–$8 / 1k, $0 on 404s) + unlimited-SKU WooCommerce plugins from $7.50 once with LAUNCH50." />
+<meta property="og:image" content="https://untoldchorus.github.io/omni-intel-mcp/og-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Untoldchorus AI Agents, MCP &amp; Commerce Tools" />
+<meta name="twitter:description" content="Zero-waste B2B MCP Actors + one-time WooCommerce &amp; browser tools (50% off pre-applied via LAUNCH50)." />
+<meta name="twitter:image" content="https://untoldchorus.github.io/omni-intel-mcp/og-preview.png" />
 <style>
   :root {
     --bg: #0b1020;
@@ -24,8 +33,16 @@
     color: var(--text);
     line-height: 1.55;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
-  header { text-align: center; padding: 24px 0 36px; }
+  .topbar {
+    background: linear-gradient(90deg, #4338ca, #059669);
+    color: #fff;
+    text-align: center;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { text-align: center; padding: 18px 0 28px; }
   .pill {
     display: inline-block;
     background: rgba(16, 185, 129, 0.14);
@@ -36,14 +53,43 @@
     font-size: 13px;
     font-weight: 600;
   }
-  h1 { font-size: clamp(28px, 4vw, 42px); margin: 14px 0 12px; line-height: 1.15; }
-  header p { color: var(--muted); max-width: 720px; margin: 0 auto; font-size: 17px; }
+  h1 { font-size: clamp(28px, 4.2vw, 44px); margin: 14px 0 12px; line-height: 1.12; }
+  header p { color: var(--muted); max-width: 740px; margin: 0 auto 18px; font-size: 17px; }
+  .proof-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .proof-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #c7d2fe;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin: 22px 0 30px;
+  }
+  .compare-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .compare-card .bad { color: #f87171; font-size: 13px; margin-bottom: 4px; }
+  .compare-card .good { color: #34d399; font-weight: 600; font-size: 14px; }
   .mcp-box {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 20px;
-    margin: 24px 0 40px;
+    margin: 18px 0 36px;
   }
   .mcp-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   pre {
@@ -56,7 +102,7 @@
     font-size: 13px;
     color: #c7d2fe;
   }
-  h2 { font-size: 22px; margin: 32px 0 14px; }
+  h2 { font-size: 22px; margin: 34px 0 14px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
   .card {
     background: var(--card);
@@ -75,7 +121,7 @@
     background: var(--accent);
     color: #fff;
     text-decoration: none;
-    padding: 9px 14px;
+    padding: 10px 14px;
     border-radius: 8px;
     font-weight: 600;
     font-size: 14px;
@@ -87,11 +133,11 @@
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
   .btn-outline:hover { background: rgba(255,255,255,0.06); }
   .banner {
-    background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(16,185,129,0.14));
+    background: linear-gradient(135deg, rgba(99,102,241,0.20), rgba(16,185,129,0.16));
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 18px 20px;
-    margin: 36px 0 18px;
+    margin: 38px 0 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -102,12 +148,34 @@
 </style>
 </head>
 <body>
+<div class="topbar">Launch Offer: First 10 buyers save 50% automatically on all Pro WooCommerce &amp; Browser Tools with code LAUNCH50</div>
 <div class="wrap">
   <header>
-    <span class="pill">Zero-Waste Pay-Per-Event &bull; One-Time Licenses</span>
-    <h1>Untoldchorus AI Agents, MCP &amp; Commerce Tools</h1>
-    <p>Pay-only-on-success B2B intelligence Actors on Apify (1-line Claude &amp; Cursor MCP) alongside lightweight WooCommerce &amp; browser productivity plugins built without annual lock-in.</p>
+    <span class="pill">$0 Charged on Dead Domains &bull; Zero Annual Lock-In</span>
+    <h1>Stop Paying Monthly Subscriptions For Capped Feeds &amp; Empty Scrapes</h1>
+    <p>Run 1-line AI &amp; MCP intelligence directly from Claude Desktop or Cursor at $1–$8 per 1,000 working domains — or own lightweight WooCommerce &amp; browser productivity plugins with a single payment.</p>
+    <div class="proof-row">
+      <span class="proof-chip">&#10003; Live Apify Cloud Tested</span>
+      <span class="proof-chip">&#10003; Verified on WooCommerce 11.4.1</span>
+      <span class="proof-chip">&#10003; WordPress Plugin Check: 0 Errors</span>
+      <span class="proof-chip">&#10003; No API Keys Required to Start MCP</span>
+    </div>
   </header>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="bad">&times; Typical B2B Enrichers: $49–$149/mo + charges on 404s</div>
+      <div class="good">&#10003; Untoldchorus MCP Actors: $0.002–$0.008 per hit &bull; $0 on failures</div>
+    </div>
+    <div class="compare-card">
+      <div class="bad">&times; Typical WooCommerce Feeds: 100-SKU caps &amp; $79/yr renewals</div>
+      <div class="good">&#10003; Product Feed Sync Pro: Unlimited SKUs &bull; $12 once (LAUNCH50)</div>
+    </div>
+    <div class="compare-card">
+      <div class="bad">&times; Typical Table Scrapers: Monthly credit limits &amp; cloud tracking</div>
+      <div class="good">&#10003; QuickTable Clipper: 100% local activeTab &bull; $7.50 once (LAUNCH50)</div>
+    </div>
+  </div>
 
   <section class="mcp-box">
     <div class="mcp-head">
@@ -129,48 +197,48 @@
       <div>
         <h3>OmniIntel MCP (Flagship)</h3>
         <div class="price">$0.008 / reachable domain ($0 on dead sites)</div>
-        <p>Multi-stage company dossier: verified emails, MX/SPF/DMARC/TLS grade, SaaS pricing, tech stack, sitemaps, entityScore &amp; executive Markdown in 1 call.</p>
+        <p>Replaces 4 scrapers in 1 call: verified emails, MX/SPF/DMARC/TLS grade, SaaS pricing, tech stack, sitemaps, entityScore &amp; executive Markdown.</p>
       </div>
-      <a class="btn" href="https://apify.com/untoldchorus/omni-intel-mcp" target="_blank" rel="noopener noreferrer">Open on Apify &rarr;</a>
+      <a class="btn" href="https://apify.com/untoldchorus/omni-intel-mcp" target="_blank" rel="noopener noreferrer">Run on Apify &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>Domain Audit Pro</h3>
         <div class="price">$0.004 / audited domain</div>
-        <p>Live DNS email deliverability (MX, SPF, strict DMARC, DKIM selectors), TLS expiry days, redirect-loop tracer &amp; broken-link audit without headless browsers.</p>
+        <p>Checks MX, SPF, strict DMARC, DKIM selectors, SSL expiry days, redirect loops &amp; broken links via zero-browser HTTP/socket checks (~85% cheaper).</p>
       </div>
-      <a class="btn" href="https://apify.com/untoldchorus/domain-audit-pro" target="_blank" rel="noopener noreferrer">Open on Apify &rarr;</a>
+      <a class="btn" href="https://apify.com/untoldchorus/domain-audit-pro" target="_blank" rel="noopener noreferrer">Run on Apify &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>SaaS Pricing Extractor</h3>
         <div class="price">$0.003 / extracted pricing page</div>
-        <p>Structured SaaS tiers, billing cycles, free-trial/custom-enterprise flags &amp; deterministic pricingHash to detect competitor price changes automatically.</p>
+        <p>Extracts tier names, prices, annual toggles, trial badges, enterprise custom CTAs &amp; deterministic pricingHash to detect competitor price hikes.</p>
       </div>
-      <a class="btn" href="https://apify.com/untoldchorus/saas-pricing-extractor" target="_blank" rel="noopener noreferrer">Open on Apify &rarr;</a>
+      <a class="btn" href="https://apify.com/untoldchorus/saas-pricing-extractor" target="_blank" rel="noopener noreferrer">Run on Apify &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>QuickLead Enricher</h3>
         <div class="price">$0.002 / enriched domain</div>
-        <p>HTTP-first B2B contact, phone, social profile, JSON-LD, SEO &amp; 20+ tech stack signals in 1 clean CRM row.</p>
+        <p>Fast zero-waste B2B contacts, phones, social links, JSON-LD entities &amp; 20+ tech stack signals per CRM row.</p>
       </div>
-      <a class="btn" href="https://apify.com/untoldchorus/quicklead-enricher" target="_blank" rel="noopener noreferrer">Open on Apify &rarr;</a>
+      <a class="btn" href="https://apify.com/untoldchorus/quicklead-enricher" target="_blank" rel="noopener noreferrer">Run on Apify &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>Shopify Catalog Monitor</h3>
         <div class="price">$0.001 / product record</div>
-        <p>Tracks SKU stock, variant pricing, sale markdown percentages &amp; Shopify storefronts with automatic sitemap JSON-LD fallback.</p>
+        <p>Tracks SKU stock levels, variants, sale discounts &amp; store catalogs with automatic sitemap JSON-LD fallback.</p>
       </div>
-      <a class="btn" href="https://apify.com/untoldchorus/shopify-catalog-monitor" target="_blank" rel="noopener noreferrer">Open on Apify &rarr;</a>
+      <a class="btn" href="https://apify.com/untoldchorus/shopify-catalog-monitor" target="_blank" rel="noopener noreferrer">Run on Apify &rarr;</a>
     </div>
   </div>
 
   <div class="banner">
     <div>
-      <strong>WooCommerce &amp; Browser Plugins — 50% Launch Discount Active</strong><br />
-      <span style="color:var(--muted);font-size:14px;">Apply code <code>LAUNCH50</code> at Gumroad checkout for half off one-time lifetime licenses.</span>
+      <strong>First 10 Buyers: 50% Off All Pro Plugins (`LAUNCH50` Auto-Applied Below)</strong><br />
+      <span style="color:var(--muted);font-size:14px;">Click any Get Pro button below to go straight to Gumroad checkout with half-off applied automatically.</span>
     </div>
     <button type="button" class="btn" id="copy-coupon-btn">Copy Code: LAUNCH50</button>
   </div>
@@ -179,38 +247,38 @@
     <div class="card">
       <div>
         <h3>Product Feed Sync Pro (WooCommerce)</h3>
-        <div class="price">$24 one-time ($12 with LAUNCH50)</div>
-        <p>Unlimited-SKU Google Shopping XML &amp; Meta Commerce CSV feeds with zero 100-SKU cap, variation inheritance &amp; Pro markup rules.</p>
+        <div class="price">$12 once w/ LAUNCH50 (Reg. $24)</div>
+        <p>Unlimited-SKU Google Shopping XML &amp; Meta Commerce CSV feeds with zero 100-SKU limits, variation inheritance &amp; Pro markup rules.</p>
       </div>
-      <a class="btn" href="https://sokohp.gumroad.com/l/product-feed-sync-pro" target="_blank" rel="noopener noreferrer">Get Pro ($12 w/ LAUNCH50) &rarr;</a>
+      <a class="btn" href="https://sokohp.gumroad.com/l/product-feed-sync-pro/LAUNCH50" target="_blank" rel="noopener noreferrer">Get 50% Off ($12) &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>QuickConsent GDPR Pro (WordPress)</h3>
-        <div class="price">$29 5-site lifetime ($14.50 with LAUNCH50)</div>
-        <p>Lightweight Google Consent Mode v2 cookie banner, automatic GA4/Meta script blocker &amp; audit logs with zero annual subscription.</p>
+        <div class="price">$14.50 once 5-site w/ LAUNCH50 (Reg. $29)</div>
+        <p>Google Consent Mode v2 banner, automatic GA4/Meta script blocker &amp; CSV consent log without bloated monthly SaaS fees.</p>
       </div>
-      <a class="btn" href="https://sokohp.gumroad.com/l/quickconsent-gdpr" target="_blank" rel="noopener noreferrer">Get Pro ($14.50 w/ LAUNCH50) &rarr;</a>
+      <a class="btn" href="https://sokohp.gumroad.com/l/quickconsent-gdpr/LAUNCH50" target="_blank" rel="noopener noreferrer">Get 50% Off ($14.50) &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>QuickCart WA Order Pro (WooCommerce)</h3>
-        <div class="price">$25 5-site lifetime ($12.50 with LAUNCH50)</div>
-        <p>Structured Cart-to-WhatsApp checkout, multi-agent rotation, HPOS compatibility &amp; WooCommerce order logging.</p>
+        <div class="price">$12.50 once 5-site w/ LAUNCH50 (Reg. $25)</div>
+        <p>One-click Product &amp; Cart-to-WhatsApp ordering, multi-agent phone rotation, HPOS compatibility &amp; order history tracking.</p>
       </div>
-      <a class="btn" href="https://sokohp.gumroad.com/l/quickcart-wa-order" target="_blank" rel="noopener noreferrer">Get Pro ($12.50 w/ LAUNCH50) &rarr;</a>
+      <a class="btn" href="https://sokohp.gumroad.com/l/quickcart-wa-order/LAUNCH50" target="_blank" rel="noopener noreferrer">Get 50% Off ($12.50) &rarr;</a>
     </div>
     <div class="card">
       <div>
         <h3>QuickTable Clipper Pro (Chrome/Edge/Firefox)</h3>
-        <div class="price">$15 lifetime ($7.50 with LAUNCH50)</div>
+        <div class="price">$7.50 lifetime w/ LAUNCH50 (Reg. $15)</div>
         <p>100% local activeTab table &amp; card extractor with Multi-Page Next capture, JSON, Markdown, Excel BOM &amp; currency cleaner.</p>
       </div>
-      <a class="btn" href="https://sokohp.gumroad.com/l/quicktable-clipper" target="_blank" rel="noopener noreferrer">Get Pro ($7.50 w/ LAUNCH50) &rarr;</a>
+      <a class="btn" href="https://sokohp.gumroad.com/l/quicktable-clipper/LAUNCH50" target="_blank" rel="noopener noreferrer">Get 50% Off ($7.50) &rarr;</a>
     </div>
   </div>
 
-  <footer>Built by <a href="https://apify.com/untoldchorus" style="color:var(--text);">Untoldchorus</a> &bull; Verified Live Production Suite</footer>
+  <footer>Built by <a href="https://apify.com/untoldchorus" style="color:var(--text);">Untoldchorus</a> &bull; <a href="https://github.com/Untoldchorus/omni-intel-mcp" style="color:var(--text);">GitHub Showcase</a></footer>
 </div>
 <script>
 (function () {

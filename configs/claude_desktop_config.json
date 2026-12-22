@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "omni-intel-suite": {
+      "url": "https://mcp.apify.com/?tools=untoldchorus/omni-intel-mcp,untoldchorus/domain-audit-pro,untoldchorus/saas-pricing-extractor,untoldchorus/shopify-catalog-monitor,untoldchorus/quicklead-enricher"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@untoldchorus/omni-intel-mcp-config",
+  "version": "1.0.0",
+  "description": "Remote MCP config and showcase for Untoldchorus B2B Intelligence & SaaS Data Actors on Apify.",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "b2b-enrichment",
+    "saas-pricing",
+    "dns-audit",
+    "dmarc",
+    "shopify"
+  ],
+  "homepage": "https://apify.com/untoldchorus/omni-intel-mcp",
+  "scripts": {
+    "validate": "node -e \"const fs=require('fs'); for (const f of ['package.json','server.json','configs/claude_desktop_config.json','configs/cursor-mcp.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('SHOWCASE_JSON_VALID');\""
+  }
+}

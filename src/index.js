@@ -3,20 +3,50 @@ import readline from 'node:readline';
 const TOOLS = [
   {
     name: 'omni_intel_domain',
+    title: 'OmniIntel Full Company Dossier',
     description:
-      'Run OmniIntel MCP on Apify ($0.008/domain, $0 failed): extract verified emails, MX/SPF/DMARC/TLS grade, SaaS pricing, tech stack, sitemaps, and executive Markdown.',
+      'Profile one or more B2B company domains in a single HTTP/DNS call ($0.008 per reachable domain, $0 on 404/unreachable hosts). Returns verified contact emails, phone numbers, social links, Schema.org JSON-LD entities, MX/SPF/DMARC/DKIM deliverability grade, SSL/TLS expiry days, SaaS pricing tiers, robots/sitemaps/RSS feeds, detected tech stack, 0-100 entityScore, and an executiveMarkdown summary.',
+    annotations: {
+      title: 'OmniIntel Full Company Dossier',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         domains: {
           type: 'array',
-          items: { type: 'string' },
-          description: 'Company domains or URLs to profile (e.g. ["apify.com"]).',
+          minItems: 1,
+          maxItems: 50,
+          items: { type: 'string', minLength: 3 },
+          examples: [['apify.com', 'stripe.com']],
+          description:
+            'One or more company domain names or full HTTP/HTTPS URLs to profile (e.g., ["apify.com", "https://stripe.com"]).',
+        },
+        includePricingAudit: {
+          type: 'boolean',
+          default: true,
+          description: 'Follow internal /pricing or /plans links to extract plan tiers and minPaidPrice.',
+        },
+        includeContacts: {
+          type: 'boolean',
+          default: true,
+          description: 'Crawl /contact and /about pages to extract noise-filtered emails, phones, and socials.',
+        },
+        includeDnsTls: {
+          type: 'boolean',
+          default: true,
+          description: 'Run MX, SPF, DMARC, DKIM selector DNS lookups and live TLS certificate expiry inspection.',
         },
         maxSubpagesPerDomain: {
           type: 'integer',
+          minimum: 0,
+          maximum: 8,
           default: 3,
-          description: 'Maximum subpages (/pricing, /contact, /about) per domain.',
+          description: 'Maximum internal subpages (/pricing, /contact, /about) fetched concurrently per domain.',
         },
       },
       required: ['domains'],
@@ -26,20 +56,44 @@ const TOOLS = [
   },
   {
     name: 'domain_audit_pro',
+    title: 'Domain Email Auth & Broken-Link Auditor',
     description:
-      'Audit MX, SPF, strict DMARC, DKIM selectors, SSL expiry days, redirect loops, and broken links on Apify ($0.004/domain).',
+      'Audit B2B domain email deliverability (MX, SPF, strict DMARC, DKIM selectors), SSL/TLS certificate expiry days, HTTP redirect chains/loops, and internal/external broken links at $0.004 per reachable domain ($0 on dead hosts).',
+    annotations: {
+      title: 'Domain Email Auth & Broken-Link Auditor',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         domains: {
           type: 'array',
-          items: { type: 'string' },
-          description: 'Target domains or URLs to audit.',
+          minItems: 1,
+          maxItems: 100,
+          items: { type: 'string', minLength: 3 },
+          examples: [['apify.com']],
+          description: 'List of company domains or website URLs to audit for email auth, SSL, and broken links.',
+        },
+        checkDkimSelectors: {
+          type: 'boolean',
+          default: true,
+          description: 'Probe standard DKIM selectors (google, selector1, selector2, k1, s1, default, mail).',
+        },
+        checkTlsCertificate: {
+          type: 'boolean',
+          default: true,
+          description: 'Inspect TLS issuer and days remaining before certificate expiration.',
         },
         maxLinksToCheckPerDomain: {
           type: 'integer',
+          minimum: 0,
+          maximum: 50,
           default: 15,
-          description: 'Maximum discovered links checked per domain.',
+          description: 'Maximum number of page links status-checked to flag 4xx/5xx broken URLs.',
         },
       },
       required: ['domains'],
@@ -49,15 +103,32 @@ const TOOLS = [
   },
   {
     name: 'saas_pricing_extractor',
+    title: 'SaaS Pricing Tier & Change Extractor',
     description:
-      'Extract SaaS pricing tiers, monthly/annual toggles, trial flags, custom enterprise CTAs, and deterministic pricingHash ($0.003/domain).',
+      'Extract structured SaaS pricing plans, currencies, monthly vs. annual billing signals, free-tier/free-trial availability, custom Enterprise CTAs, and a deterministic pricingHash at $0.003 per extracted page ($0 on failed pages).',
+    annotations: {
+      title: 'SaaS Pricing Tier & Change Extractor',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         urls: {
           type: 'array',
-          items: { type: 'string' },
-          description: 'SaaS homepages or /pricing URLs.',
+          minItems: 1,
+          maxItems: 100,
+          items: { type: 'string', minLength: 3 },
+          examples: [['https://apify.com/pricing']],
+          description: 'SaaS homepages or direct /pricing URLs to extract structured tier arrays and pricingHash from.',
+        },
+        followPricingLinks: {
+          type: 'boolean',
+          default: true,
+          description: 'Automatically follow internal Pricing or Plans links when given a homepage URL.',
         },
       },
       required: ['urls'],
@@ -67,15 +138,39 @@ const TOOLS = [
   },
   {
     name: 'quicklead_enricher',
+    title: 'QuickLead B2B Contact & Tech Enricher',
     description:
-      'Extract zero-waste B2B contact emails, phones, social links, JSON-LD, SEO, and 20+ tech signals ($0.002/domain).',
+      'Enrich company websites with noise-filtered B2B contact emails, phone numbers, LinkedIn/X/GitHub profiles, Schema.org entities, technical SEO tags, and 20+ detected technologies in one flat CRM row ($0.002 per enriched domain, $0 on failures).',
+    annotations: {
+      title: 'QuickLead B2B Contact & Tech Enricher',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         domains: {
           type: 'array',
-          items: { type: 'string' },
-          description: 'Company domains or URLs to enrich.',
+          minItems: 1,
+          maxItems: 100,
+          items: { type: 'string', minLength: 3 },
+          examples: [['https://apify.com']],
+          description: 'List of company domains or URLs to enrich with B2B contacts, SEO metadata, and tech stack.',
+        },
+        maxPagesPerDomain: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 10,
+          default: 4,
+          description: 'Maximum pages crawled per domain (homepage plus top /contact, /about, /imprint pages).',
+        },
+        onlySaveWithContacts: {
+          type: 'boolean',
+          default: false,
+          description: 'When true, skip domains that return zero emails or phones at $0 cost.',
         },
       },
       required: ['domains'],
@@ -85,20 +180,39 @@ const TOOLS = [
   },
   {
     name: 'shopify_catalog_monitor',
+    title: 'Shopify Catalog & Price-Drop Monitor',
     description:
-      'Track Shopify store variants, SKU stock, sale discount percentages, and JSON-LD catalog fallback ($0.001/product).',
+      'Monitor public Shopify stores and collections for live variant stock counts, SKUs, price drops, and discount percentages with sitemap JSON-LD fallback ($0.001 per extracted product, $0 on non-Shopify or empty targets).',
+    annotations: {
+      title: 'Shopify Catalog & Price-Drop Monitor',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         storeUrls: {
           type: 'array',
-          items: { type: 'string' },
-          description: 'Shopify store or collection URLs.',
+          minItems: 1,
+          maxItems: 50,
+          items: { type: 'string', minLength: 3 },
+          examples: [['https://www.brooklinen.com']],
+          description: 'Shopify store homepages, domains, or /collections/<slug> URLs to monitor.',
         },
         maxProductsPerStore: {
           type: 'integer',
+          minimum: 1,
+          maximum: 5000,
           default: 50,
-          description: 'Maximum products to return per store.',
+          description: 'Maximum number of matching products extracted per store.',
+        },
+        inStockOnly: {
+          type: 'boolean',
+          default: false,
+          description: 'Filter out out-of-stock products so only available inventory is returned and billed.',
         },
       },
       required: ['storeUrls'],
@@ -157,7 +271,7 @@ async function handleRequest(msg) {
       result: {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'omni-intel-mcp', version: '1.0.0' },
+        serverInfo: { name: 'omni-intel-mcp', version: '1.0.1' },
       },
     });
     return;
@@ -173,9 +287,11 @@ async function handleRequest(msg) {
       jsonrpc: '2.0',
       id,
       result: {
-        tools: TOOLS.map(({ name, description, inputSchema }) => ({
+        tools: TOOLS.map(({ name, title, description, annotations, inputSchema }) => ({
           name,
+          title,
           description,
+          annotations,
           inputSchema,
         })),
       },

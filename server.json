@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.untoldchorus/omni-intel-mcp",
-  "description": "Remote MCP suite for multi-stage B2B company dossiers, DNS/SPF/DMARC/TLS deliverability audits, SaaS pricing extraction, and Shopify catalog tracking.",
-  "version": "1.0.0",
+  "description": "5-tool MCP suite for B2B company dossiers, contact/tech enrichment, SaaS pricing extraction, DMARC/DNS/TLS audits, and Shopify catalog tracking.",
+  "version": "1.0.2",
   "websiteUrl": "https://apify.com/untoldchorus/omni-intel-mcp",
   "remotes": [
     {

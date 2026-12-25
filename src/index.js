@@ -3,11 +3,11 @@ import readline from 'node:readline';
 const TOOLS = [
   {
     name: 'omni_intel_domain',
-    title: 'OmniIntel Full Company Dossier',
+    title: 'All-in-One Company Intelligence Dossier',
     description:
-      'Profile one or more B2B company domains in a single HTTP/DNS call ($0.008 per reachable domain, $0 on 404/unreachable hosts). Returns verified contact emails, phone numbers, social links, Schema.org JSON-LD entities, MX/SPF/DMARC/DKIM deliverability grade, SSL/TLS expiry days, SaaS pricing tiers, robots/sitemaps/RSS feeds, detected tech stack, 0-100 entityScore, and an executiveMarkdown summary.',
+      'Generate a combined executive company dossier across 4 signals at once (contacts + MX/SPF/DMARC/TLS grade + SaaS pricing tiers + sitemaps/tech stack + 0-100 entityScore + executiveMarkdown) in a single HTTP/DNS call ($0.008 per reachable domain, $0 on 404/unreachable hosts). Use ONLY when you need 2 or more intelligence categories together or a full company brief. Do NOT use for narrow single-task lookups: use quicklead_enricher ($0.002) for contacts/tech only, domain_audit_pro ($0.004) for email DNS/TLS/broken links only, saas_pricing_extractor ($0.003) for pricing tiers only, or shopify_catalog_monitor ($0.001) for Shopify store products.',
     annotations: {
-      title: 'OmniIntel Full Company Dossier',
+      title: 'All-in-One Company Intelligence Dossier',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -56,11 +56,11 @@ const TOOLS = [
   },
   {
     name: 'domain_audit_pro',
-    title: 'Domain Email Auth & Broken-Link Auditor',
+    title: 'Email Deliverability, TLS & Broken-Link Audit',
     description:
-      'Audit B2B domain email deliverability (MX, SPF, strict DMARC, DKIM selectors), SSL/TLS certificate expiry days, HTTP redirect chains/loops, and internal/external broken links at $0.004 per reachable domain ($0 on dead hosts).',
+      'Technical DNS email-authentication and site-health auditor ONLY ($0.004 per reachable domain, $0 on dead hosts): inspects MX mail provider, SPF, DMARC policy, DKIM selectors, live SSL/TLS expiry days (tlsDaysRemaining), HTTP redirect chains, and 4xx/5xx broken homepage links. Use for cold-email deliverability grading or technical SEO checks. Does NOT extract business contact emails/phones (use quicklead_enricher), SaaS pricing tables (use saas_pricing_extractor), full company dossiers (use omni_intel_domain), or Shopify store inventory (use shopify_catalog_monitor).',
     annotations: {
-      title: 'Domain Email Auth & Broken-Link Auditor',
+      title: 'Email Deliverability, TLS & Broken-Link Audit',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -103,11 +103,11 @@ const TOOLS = [
   },
   {
     name: 'saas_pricing_extractor',
-    title: 'SaaS Pricing Tier & Change Extractor',
+    title: 'SaaS Pricing Plans & Price-Change Hash',
     description:
-      'Extract structured SaaS pricing plans, currencies, monthly vs. annual billing signals, free-tier/free-trial availability, custom Enterprise CTAs, and a deterministic pricingHash at $0.003 per extracted page ($0 on failed pages).',
+      'SaaS pricing-page extractor ONLY ($0.003 per extracted page, $0 on non-pricing/failed pages): discovers /pricing or /plans links and returns structured subscription tier plans, currencies, monthly vs. annual billing flags, hasFreeTier, hasFreeTrial, hasEnterpriseCustom, and a deterministic SHA-256 pricingHash for price-change alerts. Does NOT extract contact emails/tech stacks (use quicklead_enricher), DNS/SPF/DMARC/TLS audits (use domain_audit_pro), full B2B dossiers (use omni_intel_domain), or Shopify product catalogs (use shopify_catalog_monitor).',
     annotations: {
-      title: 'SaaS Pricing Tier & Change Extractor',
+      title: 'SaaS Pricing Plans & Price-Change Hash',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -138,11 +138,11 @@ const TOOLS = [
   },
   {
     name: 'quicklead_enricher',
-    title: 'QuickLead B2B Contact & Tech Enricher',
+    title: 'B2B Lead Contact, Social & Tech Stack Enricher',
     description:
-      'Enrich company websites with noise-filtered B2B contact emails, phone numbers, LinkedIn/X/GitHub profiles, Schema.org entities, technical SEO tags, and 20+ detected technologies in one flat CRM row ($0.002 per enriched domain, $0 on failures).',
+      'Lightweight B2B CRM lead enricher ONLY ($0.002 per enriched domain, $0 on failed/empty domains): crawls homepage plus /contact, /about, and /imprint pages to extract noise-filtered contact emails, phone numbers, LinkedIn/X/GitHub profiles, Schema.org entities, basic SEO tags, and 20+ detected technologies in one flat CRM row. Use for fast contact and tech prospecting. Does NOT audit MX/SPF/DMARC/TLS or broken links (use domain_audit_pro), extract SaaS pricing tiers (use saas_pricing_extractor), build full executive dossiers (use omni_intel_domain), or scrape Shopify inventory (use shopify_catalog_monitor).',
     annotations: {
-      title: 'QuickLead B2B Contact & Tech Enricher',
+      title: 'B2B Lead Contact, Social & Tech Stack Enricher',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -180,11 +180,11 @@ const TOOLS = [
   },
   {
     name: 'shopify_catalog_monitor',
-    title: 'Shopify Catalog & Price-Drop Monitor',
+    title: 'Shopify Store Inventory, SKUs & Price-Drop Monitor',
     description:
-      'Monitor public Shopify stores and collections for live variant stock counts, SKUs, price drops, and discount percentages with sitemap JSON-LD fallback ($0.001 per extracted product, $0 on non-Shopify or empty targets).',
+      'E-commerce Shopify storefront scraper ONLY ($0.001 per extracted product, $0 on non-Shopify/empty targets): monitors public Shopify stores and /collections/ URLs for live variant stock counts, SKUs, sale prices, compareAtPriceMax, and discount percentages with sitemap JSON-LD fallback. Use exclusively for Shopify product and price monitoring. Never use for SaaS pricing pages (use saas_pricing_extractor), B2B contact emails (use quicklead_enricher), DNS/TLS audits (use domain_audit_pro), or full B2B dossiers (use omni_intel_domain).',
     annotations: {
-      title: 'Shopify Catalog & Price-Drop Monitor',
+      title: 'Shopify Store Inventory, SKUs & Price-Drop Monitor',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -271,7 +271,7 @@ async function handleRequest(msg) {
       result: {
         protocolVersion: '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'omni-intel-mcp', version: '1.0.1' },
+        serverInfo: { name: 'omni-intel-mcp', version: '1.0.2' },
       },
     });
     return;

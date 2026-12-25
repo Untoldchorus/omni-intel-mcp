@@ -1,18 +1,22 @@
-# OmniIntel MCP Suite — B2B Company, Pricing, Contact & Domain Hygiene Tools
+# OmniIntel MCP — Company Dossiers, B2B Contacts, SaaS Pricing, DMARC/SSL & Shopify Data
 
-Remote **Model Context Protocol (MCP)** tool suite powered by zero-browser HTTP/DNS pipelines on [Apify](https://apify.com/untoldchorus). Connect Claude Desktop, Cursor, Windsurf, or custom AI agents in **one config line** with **zero charges on failed or unreachable domains**.
+Zero-browser B2B company intelligence, SaaS pricing monitoring, email deliverability auditing (`MX/SPF/DMARC/DKIM/TLS`), lead enrichment, and Shopify inventory tracking for **Claude Desktop, Cursor, Windsurf, and MCP agents** — pay only for verified results (`$0` on failed or unreachable targets).
 
-## Included MCP Tools
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-brightgreen.svg)](https://modelcontextprotocol.io) [![Apify Store](https://img.shields.io/badge/Apify-Store%20Discounts%20Up%20To%2030%25%20Off-orange.svg)](https://apify.com/untoldchorus)
 
-| Tool Slug | Purpose | Direct Apify Page | Price (Success Only) |
+## Pick the Right Tool (Disambiguation Guide)
+
+| MCP Tool Name | Use ONLY When You Need… | Direct Apify Store Page | Cost (Success Only) |
 | :--- | :--- | :--- | :--- |
-| `untoldchorus/omni-intel-mcp` | Multi-stage company dossier: verified emails, MX/SPF/DMARC/TLS grade, SaaS pricing, tech stack, sitemaps & executive Markdown | [Open Actor](https://apify.com/untoldchorus/omni-intel-mcp) | `$0.008` / domain |
-| `untoldchorus/domain-audit-pro` | Email deliverability (`MX/SPF/DMARC/DKIM`), live TLS expiry, redirect loop tracer & broken-link auditor | [Open Actor](https://apify.com/untoldchorus/domain-audit-pro) | `$0.004` / domain |
-| `untoldchorus/saas-pricing-extractor` | SaaS pricing tiers, monthly/annual toggles, trial signals, custom CTA detection & deterministic `pricingHash` | [Open Actor](https://apify.com/untoldchorus/saas-pricing-extractor) | `$0.003` / domain |
-| `untoldchorus/quicklead-enricher` | Zero-waste B2B contact, phone, social, JSON-LD & 20+ tech stack signals | [Open Actor](https://apify.com/untoldchorus/quicklead-enricher) | `$0.002` / domain |
-| `untoldchorus/shopify-catalog-monitor` | Variant inventory stock, SKUs, sale discount percentages & JSON-LD fallback | [Open Actor](https://apify.com/untoldchorus/shopify-catalog-monitor) | `$0.001` / product |
+| `omni_intel_domain` | **All-in-one executive brief:** Contacts + DNS/TLS + SaaS pricing + tech stack + `executiveMarkdown` together | [`untoldchorus/omni-intel-mcp`](https://apify.com/untoldchorus/omni-intel-mcp) | `$0.008` / domain |
+| `domain_audit_pro` | **Technical deliverability & SEO health only:** `MX`, `SPF`, `DMARC`, `DKIM`, TLS expiry, redirects & broken links | [`untoldchorus/domain-audit-pro`](https://apify.com/untoldchorus/domain-audit-pro) | `$0.004` / domain |
+| `saas_pricing_extractor` | **SaaS pricing pages only:** Plan tiers, monthly/annual billing, free-trial/Enterprise flags & `pricingHash` | [`untoldchorus/saas-pricing-extractor`](https://apify.com/untoldchorus/saas-pricing-extractor) | `$0.003` / domain |
+| `quicklead_enricher` | **Fast CRM contacts & tech stack only:** Clean emails, phones, socials, JSON-LD & 20+ technologies | [`untoldchorus/quicklead-enricher`](https://apify.com/untoldchorus/quicklead-enricher) | `$0.002` / domain |
+| `shopify_catalog_monitor` | **E-commerce Shopify stores only:** Live variants, SKUs, stock availability & price-drop percentages | [`untoldchorus/shopify-catalog-monitor`](https://apify.com/untoldchorus/shopify-catalog-monitor) | `$0.001` / product |
 
-## Quick Setup (`Claude Desktop` / `Cursor`)
+> **Store Discounts Enabled:** Paid Apify tiers automatically save **10% (Starter)**, **20% (Scale)**, and **30% (Business)**. **1-click public Store Tasks** are also available on every Actor's `/examples/...` page.
+
+## 1-Line Setup (`Claude Desktop` / `Cursor`)
 
 Add this entry to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
@@ -26,20 +30,32 @@ Add this entry to `claude_desktop_config.json` or `.cursor/mcp.json`:
 }
 ```
 
-On first invocation, complete interactive OAuth sign-in in your browser (or pass an `Authorization: Bearer <APIFY_TOKEN>` header if running headless).
+Complete interactive OAuth sign-in in your browser on first run (or pass `Authorization: Bearer <APIFY_TOKEN>` for headless pipelines).
+
+## Local `stdio` Bridge (`Docker` / `Node.js`)
+
+Run locally with `APIFY_TOKEN` set (tested against Node 22 and Glama MCP Inspector):
+
+```bash
+APIFY_TOKEN=apify_api_xxx node src/index.js
+```
 
 ## Example Prompts Inside Claude or Cursor
 
-- *"Use `omni-intel-mcp` to profile `apify.com` and `stripe.com`, then compare their DMARC policy, TLS days remaining, starting pricing tier, and tech stack."*
-- *"Run `domain-audit-pro` on our prospect domains and flag any domain missing SPF/DMARC or returning broken links."*
-- *"Use `saas-pricing-extractor` on these 5 SaaS competitors and return a table of minimum paid plan price and free-trial availability."*
+- *"Use `omni_intel_domain` to profile `apify.com` and `stripe.com`, then compare their DMARC policy, TLS days remaining, starting paid tier, and tech stack."*
+- *"Run `domain_audit_pro` on our prospect domains and flag any domain missing SPF/DMARC or expiring SSL."*
+- *"Use `saas_pricing_extractor` on these 5 SaaS competitors and return a table of `minPaidPrice` and `pricingHash`."*
+- *"Call `quicklead_enricher` to get verified contact emails and tech stacks in 1 flat row per domain."*
+- *"Run `shopify_catalog_monitor` on `https://www.brooklinen.com` for in-stock discounts."*
 
-## Companion E-Commerce & Productivity Tools (`LAUNCH50` 50% Off)
+## Companion Products
 
-- **Product Feed Sync Pro for WooCommerce** (Unlimited SKUs, Google Shopping XML & Meta CSV): [Get Pro](https://sokohp.gumroad.com/l/product-feed-sync-pro)
-- **QuickConsent GDPR Pro** (Google Consent Mode v2 & Script Blocker): [Get Pro](https://sokohp.gumroad.com/l/quickconsent-gdpr)
-- **QuickCart WA Order Pro** (Structured WooCommerce-to-WhatsApp Orders): [Get Pro](https://sokohp.gumroad.com/l/quickcart-wa-order)
-- **QuickTable Clipper Pro** (Browser Table & Card Extractor): [Get Pro](https://sokohp.gumroad.com/l/quicktable-clipper)
+- **Firefox Extension:** [QuickTable Clipper — Table & List Extractor](https://addons.mozilla.org/addon/quicktable-clipper/) (`$0` free core, lifetime Pro unlock available)
+- **WordPress / WooCommerce Pro Add-ons (`LAUNCH50` 50% Off):**
+  - [Product Feed Sync Pro](https://sokohp.gumroad.com/l/product-feed-sync-pro)
+  - [QuickConsent GDPR Pro](https://sokohp.gumroad.com/l/quickconsent-gdpr)
+  - [QuickCart WA Order Pro](https://sokohp.gumroad.com/l/quickcart-wa-order)
+  - [QuickTable Clipper Pro](https://sokohp.gumroad.com/l/quicktable-clipper)
 
 ## License
 

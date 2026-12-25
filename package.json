@@ -1,7 +1,7 @@
 {
   "name": "@untoldchorus/omni-intel-mcp-config",
-  "version": "1.0.0",
-  "description": "Remote & stdio MCP bridge and showcase for Untoldchorus B2B Intelligence & SaaS Data Actors on Apify.",
+  "version": "1.0.2",
+  "description": "5-tool MCP suite for B2B company dossiers, contact & tech enrichment, SaaS pricing extraction, DMARC/DNS/TLS audits, and Shopify catalog monitoring — pay only on verified results.",
   "type": "module",
   "main": "src/index.js",
   "license": "MIT",

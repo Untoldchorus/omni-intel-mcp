@@ -2,7 +2,9 @@
 
 Zero-browser B2B company intelligence, SaaS pricing monitoring, email deliverability auditing (`MX/SPF/DMARC/DKIM/TLS`), lead enrichment, and Shopify inventory tracking for **Claude Desktop, Cursor, Windsurf, and MCP agents** — pay only for verified results (`$0` on failed or unreachable targets).
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-brightgreen.svg)](https://modelcontextprotocol.io) [![Apify Store](https://img.shields.io/badge/Apify-Store%20Discounts%20Up%20To%2030%25%20Off-orange.svg)](https://apify.com/untoldchorus)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-brightgreen.svg)](https://modelcontextprotocol.io) [![Apify Store](https://img.shields.io/badge/Apify-Store%20Discounts%20Up%20To%2030%25%20Off-orange.svg)](https://apify.com/untoldchorus) [![OmniIntel MCP Suite MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Untoldchorus/omni-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Untoldchorus/omni-intel-mcp)
+
+[![OmniIntel MCP Suite MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Untoldchorus/omni-intel-mcp/badges/card.svg)](https://glama.ai/mcp/servers/Untoldchorus/omni-intel-mcp)
 
 ## Pick the Right Tool (Disambiguation Guide)
 

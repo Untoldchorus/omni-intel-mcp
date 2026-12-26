@@ -48,14 +48,12 @@ APIFY_TOKEN=apify_api_xxx node src/index.js
 - *"Call `quicklead_enricher` to get verified contact emails and tech stacks in 1 flat row per domain."*
 - *"Run `shopify_catalog_monitor` on `https://www.brooklinen.com` for in-stock discounts."*
 
-## Companion Products
+## Companion E-Commerce & Productivity Tools (Free `$0+` Core & `LAUNCH50` 50% Off Pro)
 
-- **Firefox Extension:** [QuickTable Clipper — Table & List Extractor](https://addons.mozilla.org/addon/quicktable-clipper/) (`$0` free core, lifetime Pro unlock available)
-- **WordPress / WooCommerce Pro Add-ons (`LAUNCH50` 50% Off):**
-  - [Product Feed Sync Pro](https://sokohp.gumroad.com/l/product-feed-sync-pro)
-  - [QuickConsent GDPR Pro](https://sokohp.gumroad.com/l/quickconsent-gdpr)
-  - [QuickCart WA Order Pro](https://sokohp.gumroad.com/l/quickcart-wa-order)
-  - [QuickTable Clipper Pro](https://sokohp.gumroad.com/l/quicktable-clipper)
+- **Product Feed Sync for WooCommerce** (Unlimited SKUs, Google Shopping XML & Meta CSV): [Free Download (`$0+`)](https://sokohp.gumroad.com/l/product-feed-sync-free) · [Pro 50% Off (`$12`)](https://sokohp.gumroad.com/l/product-feed-sync-pro/LAUNCH50)
+- **QuickConsent GDPR** (Unlimited Pageviews, Google Consent Mode v2 & Script Blocker): [Free Download (`$0+`)](https://sokohp.gumroad.com/l/quickconsent-gdpr-free) · [Pro 50% Off (`$14.50`)](https://sokohp.gumroad.com/l/quickconsent-gdpr/LAUNCH50)
+- **Order Links / QuickCart WA** (Structured WooCommerce-to-WhatsApp Orders): [Free Download (`$0+`)](https://sokohp.gumroad.com/l/untoldchorus-order-links-free) · [Pro 50% Off (`$12.50`)](https://sokohp.gumroad.com/l/quickcart-wa-order/LAUNCH50)
+- **QuickTable Clipper** (Browser Table & Card Extractor): [Free on Firefox](https://addons.mozilla.org/addon/quicktable-clipper/) · [Pro 50% Off (`$7.50`)](https://sokohp.gumroad.com/l/quicktable-clipper/LAUNCH50)
 
 ## License
 
